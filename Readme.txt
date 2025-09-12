@@ -1,1 +1,1 @@
-go run mainMenu.go
+ go run mainMenu.go crud.go

@@ -212,7 +212,6 @@ func CompaniesDeleteMany(ids []string) {
 			continue
 		}
 
-		// Проверяем существование и получаем информацию
 		queryCheck := `SELECT companies_id, name FROM companies WHERE companies_id = ?`
 		var company Company
 		err = db.QueryRow(queryCheck, id).Scan(&company.ID, &company.Name)
@@ -220,7 +219,6 @@ func CompaniesDeleteMany(ids []string) {
 			continue
 		}
 
-		// Удаляем
 		queryDelete := `DELETE FROM companies WHERE companies_id = ?`
 		_, err = db.Exec(queryDelete, id)
 		if err != nil {
