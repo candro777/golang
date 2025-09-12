@@ -72,7 +72,7 @@ func CompaniesCreate(name string) {
 		if strings.Contains(err.Error(), "UNIQUE constraint failed") {
 			fmt.Println("Ошибка: вы ввели значение которое уже есть в базе")
 		} else {
-			fmt.Printf("[INFO] Ошибка при работе с SQLite: %v\n", err)
+			fmt.Printf(" Ошибка при работе с SQLite: %v\n", err)
 		}
 		return
 	}
@@ -85,7 +85,7 @@ func CompaniesRetrieveAll() {
 
 	rows, err := db.Query(query)
 	if err != nil {
-		fmt.Printf("[INFO] Ошибка при работе с SQLite: %v\n", err)
+		fmt.Printf(" Ошибка при работе с SQLite: %v\n", err)
 		return
 	}
 	defer rows.Close()
@@ -95,14 +95,14 @@ func CompaniesRetrieveAll() {
 		var c Company
 		err := rows.Scan(&c.ID, &c.Name)
 		if err != nil {
-			fmt.Printf("[INFO] Ошибка при сканировании: %v\n", err)
+			fmt.Printf(" Ошибка при сканировании: %v\n", err)
 			return
 		}
 		companies = append(companies, c)
 	}
 
 	if err = rows.Err(); err != nil {
-		fmt.Printf("[INFO] Ошибка: %v\n", err)
+		fmt.Printf(" Ошибка: %v\n", err)
 		return
 	}
 
@@ -126,7 +126,7 @@ func CompaniesRetrieve(id int) {
 		if err == sql.ErrNoRows {
 			fmt.Println("Ошибка: нет значения в базе")
 		} else {
-			fmt.Printf("[INFO] Ошибка при работе с SQLite: %v\n", err)
+			fmt.Printf(" Ошибка при работе с SQLite: %v\n", err)
 		}
 		return
 	}
@@ -143,7 +143,7 @@ func CompaniesUpdate(id int) {
 		if err == sql.ErrNoRows {
 			fmt.Printf("Объект не найден с id %d\n", id)
 		} else {
-			fmt.Printf("[INFO] Ошибка при работе с SQLite: %v\n", err)
+			fmt.Printf(" Ошибка при работе с SQLite: %v\n", err)
 		}
 		return
 	}
@@ -164,7 +164,7 @@ func CompaniesUpdate(id int) {
 		if strings.Contains(err.Error(), "UNIQUE constraint failed") {
 			fmt.Println("Ошибка: вы ввели значение которое уже есть в базе")
 		} else {
-			fmt.Printf("[INFO] Ошибка при работе с SQLite: %v\n", err)
+			fmt.Printf(" Ошибка при работе с SQLite: %v\n", err)
 		}
 		return
 	}
@@ -184,15 +184,15 @@ func CompaniesDelete(id int) {
 		if err == sql.ErrNoRows {
 			fmt.Printf("Нет строки с id: %d\n", id)
 		} else {
-			fmt.Printf("[INFO] Ошибка при работе с SQLite: %v\n", err)
+			fmt.Printf(" Ошибка при работе с SQLite: %v\n", err)
 		}
 		return
 	}
 
-	queryDelete := `DELETE FROM companies WHERE companies_id = ?`
-	result, err := db.Exec(queryDelete, id)
+	query := `DELETE FROM companies WHERE companies_id = ?`
+	result, err := db.Exec(query, id)
 	if err != nil {
-		fmt.Printf("[INFO] Ошибка при работе с SQLite: %v\n", err)
+		fmt.Printf(" Ошибка при работе с SQLite: %v\n", err)
 		return
 	}
 
@@ -203,7 +203,7 @@ func CompaniesDelete(id int) {
 }
 
 func CompaniesDeleteMany(ids []string) {
-	var deletedCompanies []Company
+	var delC []Company
 	deletedCount := 0
 
 	for _, idStr := range ids {
@@ -219,13 +219,13 @@ func CompaniesDeleteMany(ids []string) {
 			continue
 		}
 
-		queryDelete := `DELETE FROM companies WHERE companies_id = ?`
-		_, err = db.Exec(queryDelete, id)
+		query := `DELETE FROM companies WHERE companies_id = ?`
+		_, err = db.Exec(query, id)
 		if err != nil {
 			continue
 		}
 
-		deletedCompanies = append(deletedCompanies, company)
+		delC = append(delC, company)
 		deletedCount++
 	}
 
@@ -234,8 +234,8 @@ func CompaniesDeleteMany(ids []string) {
 		fmt.Println("Ничего не удалось удалить")
 	} else {
 		fmt.Println("Удаленные компании:")
-		for _, company := range deletedCompanies {
-			fmt.Printf("  ID: %d, Название: %s\n", company.ID, company.Name)
+		for _, company := range delC {
+			fmt.Printf(" ID: %d, Название: %s\n", company.ID, company.Name)
 		}
 	}
 }
@@ -264,7 +264,7 @@ func CompaniesSearch(searchValues map[string]string, limit, offset int) []Compan
 
 	rows, err := db.Query(query, values...)
 	if err != nil {
-		fmt.Printf("[INFO] Ошибка при поиске: %v\n", err)
+		fmt.Printf(" Ошибка при поиске: %v\n", err)
 		return nil
 	}
 	defer rows.Close()
@@ -274,7 +274,7 @@ func CompaniesSearch(searchValues map[string]string, limit, offset int) []Compan
 		var company Company
 		err := rows.Scan(&company.ID, &company.Name)
 		if err != nil {
-			fmt.Printf("[INFO] Ошибка при сканировании: %v\n", err)
+			fmt.Printf(" Ошибка при сканировании: %v\n", err)
 			return nil
 		}
 		results = append(results, company)
